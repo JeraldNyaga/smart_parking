@@ -45,7 +45,7 @@ def list_parking_slots(db: Session, available: bool | None = None, size:str | No
     query = db.query(ParkingSlot)
 
     if available is not None:
-        query.filter(ParkingSlot.is_occupied == (not available))
+        query = query.filter(ParkingSlot.is_occupied == (not available))
     
     if size:
         query = query.filter(ParkingSlot.size == size)

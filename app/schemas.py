@@ -29,7 +29,7 @@ class ParkingSlotCreate(BaseModel):
 class VehicleCreate(BaseModel):
     plate_number : str = Field(..., pattern=r"^[A-Z0-9\-]+$")
     vehicle_type: VehicleType
-    slot_id: int
+    
 
     @field_validator("plate_number")
     @classmethod

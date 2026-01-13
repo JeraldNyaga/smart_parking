@@ -1,7 +1,7 @@
 # ParkingSlot
 # Vehicle
 
-from database import Base
+from .database import Base
 from sqlalchemy import String, Integer, Boolean, Column, DateTime, ForeignKey, func
 from sqlalchemy.orm import relationship
 
