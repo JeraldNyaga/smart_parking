@@ -46,14 +46,14 @@ class ParkingSlotRead(BaseModel):
     size: SlotSize
     is_occupied: bool
 
-    model_config = ConfigDict(from_attributes=True, strict=True)
+    model_config = ConfigDict(from_attributes=True, use_enum_values=False)
 
 class VehicleRead(BaseModel):
     id: int
     plate_number: str
-    vehicle_tyoe: VehicleType
+    vehicle_type: VehicleType
     entry_time: datetime
     exit_time: datetime | None
     slot: ParkingSlotRead
 
-    model_config = ConfigDict(from_attributes=True, strict=True)
+    model_config = ConfigDict(from_attributes=True, use_enum_values=False)
