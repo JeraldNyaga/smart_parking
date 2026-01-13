@@ -127,3 +127,22 @@ def exit_vehicle(
     db.refresh(vehicle)
 
     return vehicle
+
+def delete_parking_slot(
+        db: Session,
+        slot_number: str
+):
+    slot = (
+        db.query(ParkingSlot)
+        .filter(ParkingSlot.slot_number == slot_number)
+        .first()
+    )
+
+    if not slot:
+        raise VehicleNotFound()
+    
+    if slot.is_occupied:
+        raise SlotOccupied()
+    
+    db.delete(slot)
+    db.commit()
