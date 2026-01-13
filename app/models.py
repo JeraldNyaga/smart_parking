@@ -4,18 +4,6 @@
 from database import Base
 from sqlalchemy import String, Integer, Boolean, Column, DateTime, ForeignKey, func
 from sqlalchemy.orm import relationship
-from enum import StrEnum
-
-# This will be in the Schemas
-class SlotSize(StrEnum):
-    small = "small"
-    medium = "medium"
-    large = "large"
-
-class VehicleType(StrEnum):
-    bike = "bike"
-    car = "car"
-    truck = "truck"
 
 
 class ParkingSlot(Base):
